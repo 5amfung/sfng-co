@@ -1,0 +1,99 @@
+---
+import "@fontsource-variable/inter";
+
+interface Props {
+  title: string;
+  app: "Daily" | "Menu Translate";
+}
+
+const { title, app } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="/icons/sfng.svg" />
+    <title>
+      {app} {title} | SFNG
+    </title>
+  </head>
+  <body>
+    <header>
+      <a href="/">SFNG</a>
+      {app}
+    </header>
+    <main>
+      <article>
+        <h1>{title}</h1>
+        <slot />
+      </article>
+    </main>
+  </body>
+</html>
+
+<style is:global>
+  body {
+    max-width: 42rem;
+    margin: 0 auto;
+    padding: 2rem clamp(1.25rem, 5vw, 3rem) 5rem;
+    font:
+      1.0625rem/1.75 "Inter Variable",
+      system-ui,
+      sans-serif;
+    background: #fbfcfe;
+    color: #333b4d;
+    overflow-wrap: break-word;
+  }
+
+  header {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    justify-content: space-between;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid #dce1eb;
+    font-size: 1rem;
+    font-weight: 500;
+  }
+
+  a {
+    color: #2756bd;
+    text-underline-offset: 0.18em;
+  }
+
+  header a {
+    color: #111827;
+    font-weight: 650;
+    letter-spacing: 0.14em;
+    text-decoration: none;
+  }
+
+  h1,
+  h2 {
+    line-height: 1.2;
+    color: #111827;
+    letter-spacing: -0.035em;
+    text-wrap: balance;
+  }
+
+  h1 {
+    margin: 3rem 0 2rem;
+    font-size: clamp(2rem, 7vw, 3rem);
+  }
+
+  h2 {
+    margin: 2.5rem 0 1rem;
+    font-size: 1.4rem;
+    font-weight: 620;
+  }
+
+  ul {
+    padding-inline-start: 1.4rem;
+  }
+
+  li + li {
+    margin-top: 0.5rem;
+  }
+</style>

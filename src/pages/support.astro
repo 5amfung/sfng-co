@@ -1,39 +1,39 @@
 ---
-import "@fontsource-variable/inter";
+import Space from "../layouts/Space.astro";
 ---
 
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <link rel="icon" href="/icons/sfng.svg" />
-    <title>Support | SFNG</title>
-  </head>
-  <body>
-    <main>
-      <p>
-        Please contact <a href="mailto:support@sfng.co">support@sfng.co</a> if you have any
-        question.
-      </p>
-    </main>
-  </body>
-</html>
+<Space title="Support">
+  <p>
+    Please contact <a href="mailto:support@sfng.co">support@sfng.co</a> if you have any question.
+  </p>
+</Space>
 
 <style>
-  body {
-    max-width: 42rem;
-    margin: 0 auto;
-    padding: 2rem clamp(1.25rem, 5vw, 3rem);
+  p {
+    margin: 0;
     font:
-      1.0625rem/1.75 "Inter Variable",
+      400 24px/1.5 "Instrument Sans Variable",
       system-ui,
       sans-serif;
-    background: #fbfcfe;
-    color: #333b4d;
+    text-align: center;
+    text-wrap: balance;
+    overflow-wrap: anywhere;
   }
 
   a {
-    color: #2756bd;
+    color: inherit;
+    text-decoration-color: rgb(255 255 255 / 55%);
+    text-underline-offset: 0.18em;
+    outline-offset: 4px;
+  }
+
+  a:focus-visible {
+    outline: 2px solid currentColor;
+  }
+
+  @media (width < 768px) {
+    p {
+      font-size: 20px;
+    }
   }
 </style>

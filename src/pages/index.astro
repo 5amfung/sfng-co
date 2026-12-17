@@ -1,127 +1,18 @@
 ---
-import "@fontsource-variable/instrument-sans";
-import "@fontsource-variable/inter";
+import Space from "../layouts/Space.astro";
 
 const apps = ["Clairs", "Daily", "Tile Score", "Menu Translate"];
 ---
 
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#02040a" />
-    <link rel="icon" href="/icons/sfng.svg" />
-    <title>SFNG</title>
-  </head>
-  <body>
-    <div class="sky" aria-hidden="true">
-      <img src="/space.webp" alt="" fetchpriority="high" />
-    </div>
-    <h1>SFNG</h1>
-    <main>
-      <nav aria-label="Apps">
-        {apps.map((name) => (
-          <a href="#">{name}</a>
-        ))}
-      </nav>
-    </main>
-  </body>
-</html>
+<Space>
+  <nav aria-label="Apps">
+    {apps.map((name) => (
+      <a href="#">{name}</a>
+    ))}
+  </nav>
+</Space>
 
 <style>
-  body {
-    --inset: clamp(22px, 4vw, 40px);
-    margin: 0;
-    background: #02040a;
-    color: white;
-    font-family: "Inter Variable", system-ui, sans-serif;
-  }
-
-  .sky {
-    position: fixed;
-    inset: 0;
-    overflow: hidden;
-    z-index: -1;
-  }
-
-  .sky img {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-  }
-
-  @media (orientation: portrait) {
-    .sky img {
-      left: auto;
-      width: 100dvh;
-      height: 100vw;
-      transform-origin: top right;
-      transform: rotate(-90deg) scaleY(-1);
-    }
-  }
-
-  @media (prefers-reduced-motion: no-preference) {
-    .sky::before,
-    .sky::after {
-      content: "";
-      position: absolute;
-      inset: 0 auto auto 0;
-      z-index: 1;
-      width: 2px;
-      height: 2px;
-      border-radius: 50%;
-      color: #deebff;
-      animation: twinkle 4s ease-in-out infinite alternate;
-    }
-
-    .sky::before {
-      box-shadow:
-        8vw 34vh 1px,
-        32vw 17vh 1px,
-        74vw 38vh 0,
-        84vw 73vh 1px,
-        37vw 94vh 0;
-    }
-
-    .sky::after {
-      animation-duration: 2.7s;
-      animation-delay: -2s;
-      box-shadow:
-        18vw 68vh 0,
-        51vw 78vh 1px,
-        93vw 61vh 0,
-        64vw 11vh 1px;
-    }
-
-    @keyframes twinkle {
-      from {
-        opacity: 0.08;
-      }
-      to {
-        opacity: 0.85;
-      }
-    }
-  }
-
-  h1 {
-    position: absolute;
-    inset: var(--inset) auto auto var(--inset);
-    margin: 0;
-    font-size: 16px;
-    font-weight: 550;
-    letter-spacing: 0.2em;
-  }
-
-  main {
-    box-sizing: border-box;
-    min-height: 100svh;
-    display: grid;
-    place-items: center;
-    padding: 60px var(--inset);
-  }
-
   nav {
     display: grid;
     justify-items: start;
@@ -157,25 +48,7 @@ const apps = ["Clairs", "Daily", "Tile Score", "Menu Translate"];
     }
   }
 
-  @media (max-height: 490px) {
-    main {
-      padding-block: 12px;
-    }
-
-    h1 {
-      top: 18px;
-    }
-  }
-
   @media (width < 360px) and (height < 320px) {
-    main {
-      padding-block: 40px;
-    }
-
-    h1 {
-      top: 10px;
-    }
-
     nav {
       gap: 8px;
     }

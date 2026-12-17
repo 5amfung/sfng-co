@@ -34,7 +34,17 @@ const { title } = Astro.props;
   const motion = matchMedia("(prefers-reduced-motion: no-preference)");
 
   function startSky() {
-    const canvas = document.querySelector<HTMLCanvasElement>(".sky canvas")!;
+    const sky = document.querySelector(".sky")!;
+    const syncTwinkle = () => {
+      for (const animation of sky.getAnimations({ subtree: true })) {
+        if (document.hidden) animation.startTime = null;
+        else animation.play();
+      }
+    };
+    document.addEventListener("visibilitychange", syncTwinkle);
+    if (document.hidden) syncTwinkle();
+
+    const canvas = sky.querySelector("canvas")!;
     const ctx = canvas.getContext("2d");
     const flare = document.createElement("canvas");
     flare.width = flare.height = 64;

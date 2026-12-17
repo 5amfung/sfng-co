@@ -159,11 +159,29 @@ const apps = ["Clairs", "Daily", "Tile Score", "Menu Translate"];
 
   @media (max-height: 490px) {
     main {
-      padding-block: 48px;
+      padding-block: 12px;
     }
 
     h1 {
       top: 18px;
+    }
+  }
+
+  @media (width < 360px) and (height < 320px) {
+    main {
+      padding-block: 40px;
+    }
+
+    h1 {
+      top: 10px;
+    }
+
+    nav {
+      gap: 8px;
+    }
+
+    a {
+      min-height: 44px;
     }
   }
 

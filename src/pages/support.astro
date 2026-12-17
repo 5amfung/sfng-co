@@ -1,0 +1,39 @@
+---
+import Space from "../layouts/Space.astro";
+---
+
+<Space title="Support">
+  <p>
+    Please contact <a href="mailto:support@sfng.co">support@sfng.co</a> if you have any question.
+  </p>
+</Space>
+
+<style>
+  p {
+    margin: 0;
+    font:
+      400 24px/1.5 "Instrument Sans Variable",
+      system-ui,
+      sans-serif;
+    text-align: center;
+    text-wrap: balance;
+    overflow-wrap: anywhere;
+  }
+
+  a {
+    color: inherit;
+    text-decoration-color: rgb(255 255 255 / 55%);
+    text-underline-offset: 0.18em;
+    outline-offset: 4px;
+  }
+
+  a:focus-visible {
+    outline: 2px solid currentColor;
+  }
+
+  @media (width < 768px) {
+    p {
+      font-size: 20px;
+    }
+  }
+</style>

@@ -1,0 +1,66 @@
+---
+import Space from "../layouts/Space.astro";
+
+const apps = ["Clairs", "Daily", "Tile Score", "Menu Translate"];
+---
+
+<Space>
+  <nav aria-label="Apps">
+    {apps.map((name) => (
+      <a href="#">{name}</a>
+    ))}
+  </nav>
+</Space>
+
+<style>
+  nav {
+    display: grid;
+    justify-items: start;
+    gap: clamp(8px, 3.2svh, 36px);
+  }
+
+  a {
+    display: grid;
+    place-items: center;
+    min-height: 48px;
+    font-family: "Instrument Sans Variable", system-ui, sans-serif;
+    font-size: 36px;
+    font-weight: 400;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+    color: #f2f3f8;
+    text-decoration: none;
+    outline-offset: 6px;
+  }
+
+  a:is(:hover, :focus-visible) {
+    color: #bcd7ff;
+  }
+
+  a:focus-visible {
+    outline: 2px solid currentColor;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    a {
+      transition: color 180ms ease;
+    }
+  }
+
+  @media (width < 360px) and (height < 320px) {
+    nav {
+      gap: 8px;
+    }
+
+    a {
+      min-height: 44px;
+    }
+  }
+
+  @media (width < 768px), (max-width: 960px) and (max-height: 490px) {
+    a {
+      font-size: 24px;
+    }
+  }
+</style>

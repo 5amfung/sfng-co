@@ -55,7 +55,7 @@ const { title } = Astro.props;
     const stars = Array.from({ length: 900 }, () => {
       const depth = random();
       const heading = random() * turn;
-      const speed = 0.3 + 2.3 * depth ** 2;
+      const speed = 1 + 6.5 * depth ** 2;
       return {
         x: random(),
         y: random(),

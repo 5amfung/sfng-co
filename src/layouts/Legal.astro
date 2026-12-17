@@ -3,10 +3,11 @@ import "@fontsource-variable/inter";
 
 interface Props {
   title: string;
-  app: "Daily" | "Menu Translate";
+  app: "Daily" | "Menu Translate" | "Tile Score";
 }
 
 const { title, app } = Astro.props;
+const documentTitle = title.startsWith(`${app} `) ? title : `${app} ${title}`;
 ---
 
 <!doctype html>
@@ -16,7 +17,7 @@ const { title, app } = Astro.props;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" href="/icons/sfng.svg" />
     <title>
-      {app} {title} | SFNG
+      {documentTitle} {"| SFNG"}
     </title>
   </head>
   <body>
